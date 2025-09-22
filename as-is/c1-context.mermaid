@@ -1,0 +1,29 @@
+flowchart LR
+  %% Actors & Domain
+  Player["Player (browser)"]
+  Admin["Admin (browser)"]
+  GSite["Gaming site (gSite)\nwww.gsite.com"]
+
+  %% Core Platform
+  subgraph GPlatform["gPlatform (game hosting & backoffice)"]
+    WebApps["Web UIs & APIs\n(games & backoffice)"]
+    Data["Player & game data"]
+  end
+
+  %% External Services
+  Payments["Payment provider"]
+  Notif["Email/SMS provider"]
+  Analytics["External analytics / CDN"]
+
+  %% Flows
+  Player -->|plays on| GSite
+  Admin -->|manages via| GSite
+
+  %% gSite uses the platform
+  GSite -->|uses| WebApps
+  WebApps --> Data
+
+  %% External integrations from the platform
+  WebApps -->|payments| Payments
+  WebApps -->|notifications| Notif
+  WebApps -->|metrics| Analytics

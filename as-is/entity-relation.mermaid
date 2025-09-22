@@ -1,0 +1,27 @@
+erDiagram
+  USER {
+    int      id
+    string   email
+    string   password_hash
+    datetime created_at
+  }
+
+  GAME {
+    int      id
+    string   code
+    string   title
+    string   asset_url
+    boolean  active
+  }
+
+  GAME_SESSION {
+    int      id
+    int      user_id
+    int      game_id
+    datetime started_at
+    datetime finished_at
+    int      score
+  }
+
+  USER ||--o{ GAME_SESSION : plays
+  GAME ||--o{ GAME_SESSION : has

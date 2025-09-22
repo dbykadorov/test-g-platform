@@ -1,0 +1,53 @@
+flowchart TB
+  %% Edge
+  subgraph Edge_Layer
+    CDN[CDN / Static assets]
+    EDGE[API Gateway]
+  end
+
+  %% Web apps
+  subgraph Web_Apps
+    FE[Games Web SPA]
+    BO[Backoffice Web]
+  end
+
+  %% Core services
+  subgraph App_Services
+    Auth[Auth Service]
+    Accounts[Account Service]
+    Games[Game Service]
+    Billing[Billing Service]
+    AdminAPI[Backoffice API]
+  end
+
+  %% Data
+  subgraph Data_Layer
+    SQL[(Primary SQL DB)]
+    OBJ[(Object Storage)]
+  end
+
+  %% Client -> Edge
+  FE --> CDN
+  BO --> CDN
+  FE --> EDGE
+  BO --> EDGE
+
+  %% Edge -> Services
+  EDGE --> Auth
+  EDGE --> Accounts
+  EDGE --> Games
+  EDGE --> Billing
+  EDGE --> AdminAPI
+
+  %% Services -> Data
+  Auth --- SQL
+  Accounts --- SQL
+  Games --- SQL
+  Billing --- SQL
+  AdminAPI --- SQL
+
+  Games --- OBJ
+
+  %% External provider
+  Payments[Payment provider]
+  Billing --> Payments
